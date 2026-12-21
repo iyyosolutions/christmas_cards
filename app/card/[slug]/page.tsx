@@ -40,7 +40,11 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       title,
       description,
       url: cardUrl(slug),
-      images: card.card_image_url ? [{ url: card.card_image_url }] : undefined,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
     },
   };
 }

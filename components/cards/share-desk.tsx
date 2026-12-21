@@ -8,12 +8,11 @@ export function ShareDesk({
   slug,
   senderName,
   recipientName,
-  imageUrl,
 }: {
   slug: string;
   senderName: string;
   recipientName: string | null;
-  imageUrl: string | null;
+  imageUrl?: string | null;
 }) {
   const [note, setNote] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
@@ -32,14 +31,11 @@ export function ShareDesk({
   }
 
   async function cardFile() {
-    if (!imageUrl) return undefined;
     try {
-      const response = await fetch(imageUrl);
+      const response = await fetch(`${window.location.origin}/card/${slug}/opengraph-image`);
       if (!response.ok) return undefined;
       const blob = await response.blob();
-      const type = blob.type || "image/png";
-      const name = type.includes("jpeg") ? "christmas-card.jpg" : "christmas-card.png";
-      return new File([blob], name, { type });
+      return new File([blob], "surprise.png", { type: blob.type || "image/png" });
     } catch {
       return undefined;
     }
