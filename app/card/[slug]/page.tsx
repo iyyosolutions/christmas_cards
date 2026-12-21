@@ -4,7 +4,7 @@ import { PublicCardView } from "@/components/cards/public-card-view";
 import { isSupabaseConfigured } from "@/lib/env";
 import { createClient } from "@/lib/supabase/server";
 import { parseWishFont } from "@/lib/card-fonts";
-import { cardPreviewImage, cardUrl } from "@/lib/utils";
+import { publicOrigin } from "@/lib/utils";
 
 type CardRow = {
   recipient_name: string | null;
@@ -31,21 +31,25 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!isSupabaseConfigured()) return { title: "Christmas card" };
   const card = await loadCard(slug);
   if (!card) return { title: "Christmas card" };
+  const origin = await publicOrigin();
   const title = card.recipient_name ? `A Christmas card for ${card.recipient_name}` : "A Christmas card for you";
   const description = `${card.sender_name} sent you a Christmas wish.`;
   const image = {
-    url: cardPreviewImage(slug),
+    url: `${origin}/surprise.png`,
+    secureUrl: `${origin}/surprise.png`,
+    type: "image/png",
     width: 1200,
     height: 630,
     alt: "Surprise!",
   };
   return {
+    metadataBase: new URL(origin),
     title,
     description,
     openGraph: {
       title,
       description,
-      url: cardUrl(slug),
+      url: `${origin}/card/${slug}`,
       type: "website",
       images: [image],
     },
@@ -53,7 +57,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       card: "summary_large_image",
       title,
       description,
-      images: [image.url],
+      images: [`${origin}/surprise.png`],
     },
   };
 }

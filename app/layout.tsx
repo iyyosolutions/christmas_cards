@@ -3,9 +3,11 @@ import { Suspense, type ReactNode } from "react";
 import { RouteProgress } from "@/components/route-progress";
 import { SiteHeader } from "@/components/site-header";
 import { alluraFont, cormorantFont, dancingFont, displayFont, handFont, outfitFont, patrickFont, scriptFont } from "@/lib/fonts";
+import { siteUrl } from "@/lib/utils";
 import "./globals.css";
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl()),
   title: "Send A Wish — Christmas cards",
   description: "Create a personal Christmas card and share it with someone you love.",
 };
