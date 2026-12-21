@@ -4,7 +4,7 @@ import { PublicCardView } from "@/components/cards/public-card-view";
 import { isSupabaseConfigured } from "@/lib/env";
 import { createClient } from "@/lib/supabase/server";
 import { parseWishFont } from "@/lib/card-fonts";
-import { cardUrl } from "@/lib/utils";
+import { cardPreviewImage, cardUrl } from "@/lib/utils";
 
 type CardRow = {
   recipient_name: string | null;
@@ -33,6 +33,12 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!card) return { title: "Christmas card" };
   const title = card.recipient_name ? `A Christmas card for ${card.recipient_name}` : "A Christmas card for you";
   const description = `${card.sender_name} sent you a Christmas wish.`;
+  const image = {
+    url: cardPreviewImage(slug),
+    width: 1200,
+    height: 630,
+    alt: "Surprise!",
+  };
   return {
     title,
     description,
@@ -40,11 +46,14 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       title,
       description,
       url: cardUrl(slug),
+      type: "website",
+      images: [image],
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
+      images: [image.url],
     },
   };
 }
