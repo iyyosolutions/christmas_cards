@@ -29,26 +29,15 @@ async function loadCard(token: string) {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const origin = await publicOrigin();
-  const imageUrl = `${origin}/surprise.jpg`;
-  const image = {
-    url: imageUrl,
-    secureUrl: imageUrl,
-    type: "image/jpeg",
-    width: 1200,
-    height: 630,
-    alt: "Surprise!",
-  };
   const preview = {
     metadataBase: new URL(origin),
     openGraph: {
       url: `${origin}/card/${slug}`,
       type: "website" as const,
       siteName: "Send a Wish",
-      images: [image],
     },
     twitter: {
       card: "summary_large_image" as const,
-      images: [imageUrl],
     },
   };
   if (!isSupabaseConfigured()) return { title: "Christmas card", ...preview };

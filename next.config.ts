@@ -27,7 +27,7 @@ const nextConfig: NextConfig = {
       {
         source: "/surprise.jpg",
         headers: [
-          { key: "Cache-Control", value: "public, max-age=86400, immutable" },
+          { key: "Cache-Control", value: "public, max-age=3600" },
           { key: "Access-Control-Allow-Origin", value: "*" },
         ],
       },
