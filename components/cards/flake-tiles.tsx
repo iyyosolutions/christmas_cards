@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { CardInscription } from "@/components/cards/card-inscription";
+import { CardPhoto } from "@/components/cards/card-photo";
 import type { CardDraft } from "@/lib/types";
 
 const tiles = Array.from({ length: 12 }, (_, index) => ({
@@ -34,10 +35,7 @@ export function FlakeTiles({ draft }: { draft: CardDraft }) {
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/designs/flake-grid-back.jpg" alt="" className="absolute inset-0 h-full w-full object-cover" />
         <div className="absolute inset-x-[8%] bottom-[4%] top-[76%] flex flex-col items-center justify-center overflow-hidden px-2 text-center text-[#9b2d3a]">
-          {draft.photoUrl ? (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img src={draft.photoUrl} alt="" className="mx-auto mb-1 h-auto max-h-20 w-24 max-w-full rounded-md object-contain" />
-          ) : null}
+          {draft.photoUrl ? <CardPhoto src={draft.photoUrl} className="mb-1 max-h-16" /> : null}
           <CardInscription
             draft={draft}
             playing={open}

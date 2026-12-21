@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { CardInscription } from "@/components/cards/card-inscription";
+import { CardPhoto } from "@/components/cards/card-photo";
 import { GreetingCard } from "@/components/cards/greeting-card";
 import type { CardDraft } from "@/lib/types";
 import { cn } from "@/lib/utils";
@@ -33,10 +34,7 @@ export function OpeningCard({
         className="relative block aspect-[3/4] w-full cursor-pointer text-left"
       >
         <div className={cn("absolute inset-0 flex flex-col justify-start gap-4 overflow-hidden rounded-[28px] bg-[#fff9f0] px-4 py-5 shadow-[0_18px_40px_rgba(18,61,43,0.12)] sm:px-7 sm:py-8", align)}>
-          {draft.photoUrl ? (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img src={draft.photoUrl} alt="" className="h-auto max-h-36 w-44 max-w-full shrink-0 rounded-md object-contain" />
-          ) : null}
+          {draft.photoUrl ? <CardPhoto src={draft.photoUrl} /> : null}
           <CardInscription
             draft={draft}
             playing={open}

@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { CardInscription } from "@/components/cards/card-inscription";
+import { CardPhoto } from "@/components/cards/card-photo";
 import type { CardDraft } from "@/lib/types";
 
 export function WreathFlip({ draft }: { draft: CardDraft }) {
@@ -37,10 +38,7 @@ export function WreathFlip({ draft }: { draft: CardDraft }) {
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/designs/wreath-back.png" alt="" className="h-full w-full object-cover" />
             <div className="absolute inset-x-[18%] top-[22%] bottom-[20%] flex flex-col justify-center overflow-hidden px-2 text-center text-[#7a2430]">
-              {draft.photoUrl ? (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img src={draft.photoUrl} alt="" className="mx-auto mb-2 h-auto max-h-40 w-48 max-w-full rounded-md object-contain" />
-              ) : null}
+              {draft.photoUrl ? <CardPhoto src={draft.photoUrl} className="mb-2" /> : null}
               <CardInscription
                 draft={draft}
                 playing={showBack}

@@ -187,7 +187,7 @@ export function CardComposer({
         {photo && (
           <div className="mt-2">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={photo} alt="" className="h-24 rounded-xl object-cover" />
+            <img src={photo} alt="" className="mx-auto h-auto max-h-24 w-auto max-w-full rounded-xl object-contain" />
             <button
               type="button"
               className="mt-1 text-xs text-berry"

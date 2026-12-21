@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { CardInscription } from "@/components/cards/card-inscription";
+import { CardPhoto } from "@/components/cards/card-photo";
 import type { CardDraft } from "@/lib/types";
 
 export function GnomeReveal({ draft }: { draft: CardDraft }) {
@@ -29,10 +30,7 @@ export function GnomeReveal({ draft }: { draft: CardDraft }) {
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/designs/gnome-back.jpg" alt="" className="absolute inset-0 h-full w-full object-cover" />
         <div className="absolute inset-x-[12%] top-[16%] bottom-[22%] flex flex-col items-center justify-center overflow-hidden px-2 text-center text-[#1f4a32]">
-          {draft.photoUrl ? (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img src={draft.photoUrl} alt="" className="mx-auto mb-2 h-auto max-h-40 w-48 max-w-full rounded-md object-contain" />
-          ) : null}
+          {draft.photoUrl ? <CardPhoto src={draft.photoUrl} className="mb-2" /> : null}
           <CardInscription
             draft={draft}
             playing={open}

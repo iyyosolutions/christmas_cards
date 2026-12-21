@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { CardInscription } from "@/components/cards/card-inscription";
+import { CardPhoto } from "@/components/cards/card-photo";
 import { GreetingCard } from "@/components/cards/greeting-card";
 import type { CardDraft } from "@/lib/types";
 import { cn } from "@/lib/utils";
@@ -55,10 +56,7 @@ export function RollReveal({ draft }: { draft: CardDraft }) {
           <GreetingCard draft={draft} className="rounded-[18px] shadow-none" />
         </div>
         <div className={cn("absolute inset-0 flex flex-col justify-start gap-4 overflow-hidden rounded-[18px] bg-[#fffaf2] px-5 py-6 [transform:rotateY(180deg)] [backface-visibility:hidden]")}>
-          {draft.photoUrl ? (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img src={draft.photoUrl} alt="" className="h-auto max-h-36 w-44 max-w-full shrink-0 rounded-md object-contain" />
-          ) : null}
+          {draft.photoUrl ? <CardPhoto src={draft.photoUrl} /> : null}
           <CardInscription
             draft={draft}
             playing={showBack}
