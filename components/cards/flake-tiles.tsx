@@ -42,7 +42,7 @@ export function FlakeTiles({ draft }: { draft: CardDraft }) {
         <div className="absolute inset-x-[8%] bottom-[4%] top-[76%] flex flex-col items-center justify-center overflow-hidden px-2 text-center text-[#9b2d3a]">
           {draft.photoUrl ? (
             // eslint-disable-next-line @next/next/no-img-element
-            <img src={draft.photoUrl} alt="" className="mx-auto mb-1 h-10 w-10 rounded-md object-contain" />
+            <img src={draft.photoUrl} alt="" className="mx-auto mb-1 h-auto max-h-20 w-24 max-w-full rounded-md object-contain" />
           ) : null}
           {greeting ? <p className="font-serif text-lg leading-none">{greeting}</p> : null}
           {wishes.length > 0 ? (

@@ -70,6 +70,22 @@ export function CardComposer({
       setError("The card image could not be created.");
       return;
     }
+    let attachedPhoto = photo;
+    const photoInput = document.getElementById("photo") as HTMLInputElement | null;
+    const selectedFile = photoInput?.files?.[0];
+    if (!attachedPhoto && selectedFile) {
+      if (selectedFile.size > 2_000_000) {
+        setPending(false);
+        setError("The attached image must be under 2 MB.");
+        return;
+      }
+      attachedPhoto = await new Promise<string>((resolve) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(typeof reader.result === "string" ? reader.result : "");
+        reader.onerror = () => resolve("");
+        reader.readAsDataURL(selectedFile);
+      });
+    }
     const payload = {
       templateId,
       wishMode: mode,
@@ -77,7 +93,7 @@ export function CardComposer({
       message: mode === "personal" ? personalWishes.map((wish) => wish.message).join("\n\n") : message,
       senderName: mode === "personal" ? personalWishes[0]?.senderName || "" : "",
       wishes: mode === "personal" ? personalWishes : undefined,
-      photoDataUrl: photo || undefined,
+      photoDataUrl: attachedPhoto || undefined,
       imageDataUrl,
     };
     const result = cardId ? await updateCard(cardId, payload) : await saveCard(payload);
@@ -157,7 +173,17 @@ export function CardComposer({
           <div className="mt-2">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={photo} alt="" className="h-24 rounded-xl object-cover" />
-            <button type="button" className="mt-1 text-xs text-berry" onClick={() => setPhoto("")}>Remove image</button>
+            <button
+              type="button"
+              className="mt-1 text-xs text-berry"
+              onClick={() => {
+                setPhoto("");
+                const photoInput = document.getElementById("photo") as HTMLInputElement | null;
+                if (photoInput) photoInput.value = "";
+              }}
+            >
+              Remove image
+            </button>
           </div>
         )}
       </div>

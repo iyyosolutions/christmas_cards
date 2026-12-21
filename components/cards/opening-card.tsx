@@ -43,7 +43,7 @@ export function OpeningCard({
         <div className={cn("absolute inset-0 flex flex-col justify-between overflow-hidden rounded-[28px] bg-[#fff9f0] px-4 py-5 shadow-[0_18px_40px_rgba(18,61,43,0.12)] sm:px-7 sm:py-8", align)}>
           {draft.photoUrl ? (
             // eslint-disable-next-line @next/next/no-img-element
-            <img src={draft.photoUrl} alt="" className="mb-3 h-16 w-16 rounded-md object-contain" />
+            <img src={draft.photoUrl} alt="" className="mb-3 h-auto max-h-44 w-52 max-w-full rounded-md object-contain" />
           ) : null}
           {greeting ? <p className={cn("text-3xl leading-none text-[#123d2b]", font)} style={color ? { color } : undefined}>{greeting}</p> : <span />}
           {wishes.length > 0 ? (

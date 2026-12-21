@@ -44,7 +44,7 @@ export function VillageSplit({ draft }: { draft: CardDraft }) {
         <div className="absolute inset-x-[14%] top-[18%] bottom-[34%] flex flex-col items-center justify-center overflow-hidden px-2 text-center text-[#5c3a32]">
           {draft.photoUrl ? (
             // eslint-disable-next-line @next/next/no-img-element
-            <img src={draft.photoUrl} alt="" className="mx-auto mb-2 h-14 w-14 rounded-md object-contain" />
+            <img src={draft.photoUrl} alt="" className="mx-auto mb-2 h-auto max-h-40 w-48 max-w-full rounded-md object-contain" />
           ) : null}
           {greeting ? <p className="font-serif text-xl">{greeting}</p> : null}
           {wishes.length > 0 ? (
