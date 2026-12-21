@@ -62,7 +62,7 @@ export function RollReveal({ draft }: { draft: CardDraft }) {
         <div className={cn("absolute inset-0 flex flex-col justify-between overflow-hidden rounded-[18px] bg-[#fffaf2] px-5 py-6 [transform:rotateY(180deg)] [backface-visibility:hidden]")}>
           {draft.photoUrl ? (
             // eslint-disable-next-line @next/next/no-img-element
-            <img src={draft.photoUrl} alt="" className="mb-3 h-16 w-16 rounded-md object-contain" />
+            <img src={draft.photoUrl} alt="" className="mb-3 h-auto max-h-44 w-52 max-w-full rounded-md object-contain" />
           ) : null}
           {greeting ? <p className="font-serif text-2xl text-[#7a2430]">{greeting}</p> : <span />}
           {wishes.length > 0 ? (
