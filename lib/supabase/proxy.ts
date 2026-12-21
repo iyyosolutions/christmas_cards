@@ -9,6 +9,11 @@ export async function updateSession(request: NextRequest) {
   const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
   if (!url || !key) return response;
 
+  const path = request.nextUrl.pathname;
+  if (path.startsWith("/card/") || path === "/robots.txt") {
+    return response;
+  }
+
   const supabase = createServerClient(url, key, {
     cookies: {
       getAll() {
@@ -29,7 +34,6 @@ export async function updateSession(request: NextRequest) {
     data: { user },
   } = await supabase.auth.getUser();
 
-  const path = request.nextUrl.pathname;
   const needsAuth =
     path.startsWith("/dashboard") ||
     path.startsWith("/cards") ||

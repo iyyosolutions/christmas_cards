@@ -24,7 +24,7 @@ export function ShareDesk({
   }
 
   function previewUrl() {
-    return `${window.location.origin}/surprise.png`;
+    return `${window.location.origin}/surprise.jpg`;
   }
 
   function shareText() {
@@ -113,8 +113,6 @@ export function ShareDesk({
   return (
     <div className="space-y-4 rounded-[28px] border border-ink/10 bg-cream/90 p-3 sm:p-5">
       <p className="text-xs uppercase tracking-[0.2em] text-pine/60">Send it</p>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/surprise.png" alt="Surprise!" className="w-full rounded-2xl bg-white shadow-sm" />
       <Button type="button" className="w-full" size="lg" pending={pending} onClick={send}>
         {pending ? "Preparing…" : sendLabel}
       </Button>

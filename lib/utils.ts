@@ -13,14 +13,20 @@ export function siteUrl() {
   return "http://localhost:3000";
 }
 
+function firstHeader(value: string | null) {
+  return value?.split(",")[0]?.trim() || "";
+}
+
 export async function publicOrigin() {
-  const explicit = process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "");
-  if (explicit) return explicit;
   const { headers } = await import("next/headers");
   const headerList = await headers();
-  const host = headerList.get("x-forwarded-host") ?? headerList.get("host");
-  const proto = headerList.get("x-forwarded-proto") ?? (host?.includes("localhost") ? "http" : "https");
-  if (host) return `${proto}://${host}`;
+  const host = firstHeader(headerList.get("x-forwarded-host") ?? headerList.get("host"));
+  const proto = firstHeader(headerList.get("x-forwarded-proto"));
+  const local = !host || host.includes("localhost") || host.startsWith("127.");
+  if (host && !local) return `${proto || "https"}://${host}`;
+  const explicit = process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "");
+  if (explicit && !explicit.includes("localhost")) return explicit;
+  if (host) return `${proto || "http"}://${host}`;
   return siteUrl();
 }
 

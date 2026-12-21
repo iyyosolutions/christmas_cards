@@ -28,36 +28,47 @@ async function loadCard(token: string) {
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
-  if (!isSupabaseConfigured()) return { title: "Christmas card" };
-  const card = await loadCard(slug);
-  if (!card) return { title: "Christmas card" };
   const origin = await publicOrigin();
-  const title = card.recipient_name ? `A Christmas card for ${card.recipient_name}` : "A Christmas card for you";
-  const description = `${card.sender_name} sent you a Christmas wish.`;
+  const imageUrl = `${origin}/surprise.jpg`;
   const image = {
-    url: `${origin}/surprise.png`,
-    secureUrl: `${origin}/surprise.png`,
-    type: "image/png",
+    url: imageUrl,
+    secureUrl: imageUrl,
+    type: "image/jpeg",
     width: 1200,
     height: 630,
     alt: "Surprise!",
   };
-  return {
+  const preview = {
     metadataBase: new URL(origin),
-    title,
-    description,
     openGraph: {
-      title,
-      description,
       url: `${origin}/card/${slug}`,
-      type: "website",
+      type: "website" as const,
+      siteName: "Send a Wish",
       images: [image],
     },
     twitter: {
-      card: "summary_large_image",
+      card: "summary_large_image" as const,
+      images: [imageUrl],
+    },
+  };
+  if (!isSupabaseConfigured()) return { title: "Christmas card", ...preview };
+  const card = await loadCard(slug);
+  if (!card) return { title: "Christmas card", ...preview };
+  const title = card.recipient_name ? `A Christmas card for ${card.recipient_name}` : "A Christmas card for you";
+  const description = `${card.sender_name} sent you a Christmas wish.`;
+  return {
+    ...preview,
+    title,
+    description,
+    openGraph: {
+      ...preview.openGraph,
       title,
       description,
-      images: [`${origin}/surprise.png`],
+    },
+    twitter: {
+      ...preview.twitter,
+      title,
+      description,
     },
   };
 }
