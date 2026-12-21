@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import type { ReactNode } from "react";
+import { Suspense, type ReactNode } from "react";
+import { RouteProgress } from "@/components/route-progress";
 import { SiteHeader } from "@/components/site-header";
 import { cormorantFont, displayFont, outfitFont, scriptFont } from "@/lib/fonts";
 import "./globals.css";
@@ -19,6 +20,9 @@ export default function RootLayout({ children }: { children: ReactNode }) {
               <span key={index} className="h-5 w-2 shrink-0 rounded-b-full border-2 border-[#8d8680] bg-[#d9d4cc] shadow-inner sm:h-7 sm:w-3" />
             ))}
           </div>
+          <Suspense fallback={null}>
+            <RouteProgress />
+          </Suspense>
           <SiteHeader />
           <main className="relative z-10 px-4 pb-10 pt-2 sm:px-10">{children}</main>
         </div>

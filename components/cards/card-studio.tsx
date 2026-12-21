@@ -7,6 +7,7 @@ import { GreetingCard } from "@/components/cards/greeting-card";
 import { OpeningCard } from "@/components/cards/opening-card";
 import { Button } from "@/components/ui/button";
 import { Input, Label, Textarea } from "@/components/ui/field";
+import { LoadingOverlay } from "@/components/ui/loading-state";
 import type { CardStyle } from "@/lib/types";
 import type { Template } from "@/lib/templates";
 import { coloursFor, MESSAGE_LIMIT, wishes as wishList, wishCategories, type WishCategory } from "@/lib/wishes";
@@ -93,8 +94,8 @@ export function CardStudio({
       wishMode: mode,
       imageDataUrl,
     });
-    setPending(false);
     if (result.error || !result.slug) {
+      setPending(false);
       setError(result.error ?? "The card could not be saved.");
       return;
     }
@@ -102,7 +103,8 @@ export function CardStudio({
   }
 
   return (
-    <div className="mx-auto grid max-w-6xl items-start gap-10 px-5 py-12 lg:grid-cols-[minmax(0,1fr)_440px]">
+    <div className="relative mx-auto grid max-w-6xl items-start gap-10 px-5 py-12 lg:grid-cols-[minmax(0,1fr)_440px]">
+      <LoadingOverlay show={pending} label="Making your card…" />
       <div className="space-y-8">
         <div>
           <h1 className="font-serif text-5xl text-pine-deep">{template.name}</h1>
@@ -222,7 +224,7 @@ export function CardStudio({
         </fieldset>
 
         {error && <p className="text-sm text-berry">{error}</p>}
-        <Button onClick={onGenerate} disabled={pending}>
+        <Button onClick={onGenerate} pending={pending}>
           {pending ? "Generating…" : "Generate Christmas Card"}
         </Button>
       </div>

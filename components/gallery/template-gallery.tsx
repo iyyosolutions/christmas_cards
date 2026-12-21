@@ -20,6 +20,7 @@ import { WreathFlip } from "@/components/cards/wreath-flip";
 import { handFont } from "@/lib/fonts";
 import { GreetingCard } from "@/components/cards/greeting-card";
 import { Button } from "@/components/ui/button";
+import { LoadingOverlay } from "@/components/ui/loading-state";
 import { classicOpenIds, type Template } from "@/lib/templates";
 import type { CardDraft } from "@/lib/types";
 
@@ -31,11 +32,13 @@ export function TemplateGallery({ templates, signedIn }: { templates: GalleryTem
   const [preview, setPreview] = useState<GalleryTemplate | null>(null);
   const [mode, setMode] = useState<"general" | "personal" | null>(null);
   const [mounted, setMounted] = useState(false);
+  const [openingLogin, setOpeningLogin] = useState(false);
 
   useEffect(() => setMounted(true), []);
 
   function open(template: GalleryTemplate) {
     if (!signedIn) {
+      setOpeningLogin(true);
       router.push("/login?next=/templates");
       return;
     }
@@ -44,7 +47,8 @@ export function TemplateGallery({ templates, signedIn }: { templates: GalleryTem
   }
 
   return (
-    <div>
+    <div className="relative">
+      <LoadingOverlay show={openingLogin} label="Taking you to sign in…" />
       <p className="tape inline-block px-3 py-1 text-[11px] uppercase tracking-[0.2em] text-[#1f3d3a]">Designs</p>
       <div className="mt-8 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
         {templates.map((template) => (

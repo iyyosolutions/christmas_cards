@@ -1,10 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { deleteTemplate, saveTemplate, setTemplateActive } from "@/app/actions/admin";
 import { Button } from "@/components/ui/button";
 import { Input, Label, Textarea } from "@/components/ui/field";
+import { LoadingOverlay } from "@/components/ui/loading-state";
 import { designIds } from "@/lib/templates";
 
 export type AdminTemplate = {
@@ -21,43 +22,65 @@ export function AdminTemplates({ templates }: { templates: AdminTemplate[] }) {
   const router = useRouter();
   const [editing, setEditing] = useState<AdminTemplate | null>(null);
   const [note, setNote] = useState<string | null>(null);
+  const [saving, setSaving] = useState(false);
+  const [busyId, setBusyId] = useState<string | null>(null);
+  const [busyLabel, setBusyLabel] = useState("Working…");
 
-  async function onSave(formData: FormData) {
+  async function onSave(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
     setNote(null);
-    const result = await saveTemplate(formData);
+    setSaving(true);
+    const result = await saveTemplate(new FormData(event.currentTarget));
     if (result.error) {
+      setSaving(false);
       setNote(result.error);
       return;
     }
     setEditing(null);
     router.refresh();
+    setSaving(false);
+  }
+
+  async function toggleActive(template: AdminTemplate) {
+    setBusyId(template.id);
+    setBusyLabel(template.is_active ? "Hiding…" : "Showing…");
+    await setTemplateActive(template.id, !template.is_active);
+    router.refresh();
+    setBusyId(null);
+  }
+
+  async function remove(template: AdminTemplate) {
+    if (!confirm(`Delete ${template.name}?`)) return;
+    setBusyId(template.id);
+    setBusyLabel("Deleting…");
+    const result = await deleteTemplate(template.id);
+    setNote(result.error ?? "Template deleted.");
+    router.refresh();
+    setBusyId(null);
   }
 
   return (
     <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_320px]">
       <div className="space-y-4">
         {templates.map((template) => (
-          <article key={template.id} className="flex flex-wrap items-center justify-between gap-3 rounded-3xl border border-ink/10 bg-cream p-4">
+          <article key={template.id} className="relative flex flex-wrap items-center justify-between gap-3 rounded-3xl border border-ink/10 bg-cream p-4">
+            <LoadingOverlay show={busyId === template.id} label={busyLabel} />
             <div>
               <h2 className="font-serif text-2xl text-pine">{template.name}</h2>
               <p className="text-xs uppercase tracking-[0.14em] text-ink/50">{template.category} · {template.is_active ? "Active" : "Hidden"}</p>
             </div>
             <div className="flex gap-2">
               <Button type="button" size="sm" variant="outline" onClick={() => setEditing(template)}>Edit</Button>
-              <Button type="button" size="sm" variant="outline" onClick={async () => { await setTemplateActive(template.id, !template.is_active); router.refresh(); }}>
+              <Button type="button" size="sm" variant="outline" pending={busyId === template.id} onClick={() => toggleActive(template)}>
                 {template.is_active ? "Deactivate" : "Activate"}
               </Button>
-              <Button type="button" size="sm" variant="ghost" onClick={async () => {
-                if (!confirm(`Delete ${template.name}?`)) return;
-                const result = await deleteTemplate(template.id);
-                setNote(result.error ?? "Template deleted.");
-                router.refresh();
-              }}>Delete</Button>
+              <Button type="button" size="sm" variant="ghost" pending={busyId === template.id} onClick={() => remove(template)}>Delete</Button>
             </div>
           </article>
         ))}
       </div>
-      <form key={editing?.id ?? "new"} action={onSave} className="space-y-3 rounded-[28px] border border-ink/10 bg-cream p-5 lg:sticky lg:top-24">
+      <form key={editing?.id ?? "new"} onSubmit={onSave} className="relative space-y-3 rounded-[28px] border border-ink/10 bg-cream p-5 lg:sticky lg:top-24">
+        <LoadingOverlay show={saving} label={editing ? "Saving template…" : "Adding template…"} />
         <h2 className="font-serif text-3xl text-pine">{editing ? "Edit template" : "Add template"}</h2>
         {editing && <input type="hidden" name="id" value={editing.id} />}
         <div>
@@ -89,7 +112,7 @@ export function AdminTemplates({ templates }: { templates: AdminTemplate[] }) {
           Active
         </label>
         {note && <p className="text-sm text-berry">{note}</p>}
-        <Button type="submit">{editing ? "Save changes" : "Add template"}</Button>
+        <Button type="submit" pending={saving}>{editing ? "Save changes" : "Add template"}</Button>
         {editing && (
           <Button type="button" variant="ghost" onClick={() => setEditing(null)}>Cancel edit</Button>
         )}

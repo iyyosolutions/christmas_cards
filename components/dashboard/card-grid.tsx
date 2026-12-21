@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { deleteCard } from "@/app/actions/cards";
 import { OpeningCard } from "@/components/cards/opening-card";
 import { Button, buttonVariants } from "@/components/ui/button";
+import { LoadingOverlay } from "@/components/ui/loading-state";
 import type { CardDraft, CardRecord } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
@@ -15,6 +16,7 @@ export function CardGrid({ cards }: { cards: DashboardCard[] }) {
   const router = useRouter();
   const [preview, setPreview] = useState<DashboardCard | null>(null);
   const [note, setNote] = useState<string | null>(null);
+  const [removingId, setRemovingId] = useState<string | null>(null);
 
   async function copy(token: string) {
     await navigator.clipboard.writeText(`${window.location.origin}/card/${token}`);
@@ -24,13 +26,16 @@ export function CardGrid({ cards }: { cards: DashboardCard[] }) {
   async function remove(card: DashboardCard) {
     const label = card.recipient_name ? `the card for ${card.recipient_name}` : "this card";
     if (!confirm(`Delete ${label}?`)) return;
+    setRemovingId(card.id);
     const result = await deleteCard(card.id);
     if (result.error) {
+      setRemovingId(null);
       setNote(result.error);
       return;
     }
     setPreview(null);
     router.refresh();
+    setRemovingId(null);
   }
 
   return (
@@ -38,7 +43,8 @@ export function CardGrid({ cards }: { cards: DashboardCard[] }) {
       {note && <p className="mb-4 text-sm text-pine">{note}</p>}
       <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
         {cards.map((card) => (
-          <article key={card.id} className="rounded-[28px] border border-ink/10 bg-cream/80 p-4">
+          <article key={card.id} className="relative rounded-[28px] border border-ink/10 bg-cream/80 p-4">
+            <LoadingOverlay show={removingId === card.id} label="Deleting…" />
             <OpeningCard draft={draftFor(card)} />
             <h3 className="mt-4 font-serif text-2xl text-pine">
               {card.recipient_name ? card.recipient_name : "General wish"}
@@ -49,7 +55,9 @@ export function CardGrid({ cards }: { cards: DashboardCard[] }) {
               <Button type="button" size="sm" variant="outline" onClick={() => copy(card.share_token)}>Copy link</Button>
               <Link href={`/edit/${card.id}`} className={cn(buttonVariants({ size: "sm", variant: "outline" }))}>Edit</Link>
               <Link href={`/share/${card.share_token}`} className={cn(buttonVariants({ size: "sm", variant: "outline" }))}>Share again</Link>
-              <Button type="button" size="sm" variant="ghost" onClick={() => remove(card)}>Delete</Button>
+              <Button type="button" size="sm" variant="ghost" onClick={() => remove(card)} pending={removingId === card.id}>
+                {removingId === card.id ? "Deleting…" : "Delete"}
+              </Button>
             </div>
           </article>
         ))}

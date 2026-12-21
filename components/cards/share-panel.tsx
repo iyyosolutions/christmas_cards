@@ -6,12 +6,14 @@ import { useRouter } from "next/navigation";
 import { deleteCard, sendCardEmail } from "@/app/actions/cards";
 import { Button } from "@/components/ui/button";
 import { Input, Label } from "@/components/ui/field";
+import { LoadingOverlay } from "@/components/ui/loading-state";
 
 export function SharePanel({ slug, canManage, cardId }: { slug: string; canManage: boolean; cardId?: string }) {
   const router = useRouter();
   const [email, setEmail] = useState("");
   const [note, setNote] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
+  const [removing, setRemoving] = useState(false);
   const [link, setLink] = useState(`/c/${slug}`);
 
   useEffect(() => {
@@ -38,8 +40,10 @@ export function SharePanel({ slug, canManage, cardId }: { slug: string; canManag
 
   async function remove() {
     if (!cardId || !confirm("Delete this card?")) return;
+    setRemoving(true);
     const result = await deleteCard(cardId);
     if (result.error) {
+      setRemoving(false);
       setNote(result.error);
       return;
     }
@@ -48,7 +52,8 @@ export function SharePanel({ slug, canManage, cardId }: { slug: string; canManag
   }
 
   return (
-    <div className="space-y-4 rounded-[28px] border border-ink/10 bg-cream/90 p-5">
+    <div className="relative space-y-4 rounded-[28px] border border-ink/10 bg-cream/90 p-5">
+      <LoadingOverlay show={pending || removing} label={removing ? "Deleting this card…" : "Sending…"} />
       <p className="text-xs uppercase tracking-[0.2em] text-pine/60">Share</p>
       {canManage ? (
         <>
@@ -70,15 +75,15 @@ export function SharePanel({ slug, canManage, cardId }: { slug: string; canManag
         <Label htmlFor="to">Send with Resend</Label>
         <div className="flex gap-2">
           <Input id="to" type="email" value={email} placeholder="their@email.com" onChange={(event) => setEmail(event.target.value)} />
-          <Button type="button" variant="berry" onClick={emailCard} disabled={pending || !email}>
-            Send
+          <Button type="button" variant="berry" onClick={emailCard} pending={pending} disabled={!email}>
+            {pending ? "Sending…" : "Send"}
           </Button>
         </div>
       </div>
       {note && <p className="text-sm text-pine">{note}</p>}
       {cardId && (
-        <Button type="button" variant="ghost" onClick={remove}>
-          Delete this card
+        <Button type="button" variant="ghost" onClick={remove} pending={removing}>
+          {removing ? "Deleting…" : "Delete this card"}
         </Button>
       )}
         </>

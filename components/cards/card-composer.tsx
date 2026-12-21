@@ -6,6 +6,7 @@ import { saveCard, updateCard } from "@/app/actions/cards";
 import { GreetingCard } from "@/components/cards/greeting-card";
 import { Button } from "@/components/ui/button";
 import { Input, Label, Textarea } from "@/components/ui/field";
+import { LoadingOverlay } from "@/components/ui/loading-state";
 import { MESSAGE_LIMIT } from "@/lib/wishes";
 
 type Wish = { message: string; senderName: string };
@@ -81,8 +82,8 @@ export function CardComposer({
       imageDataUrl,
     };
     const result = cardId ? await updateCard(cardId, payload) : await saveCard(payload);
-    setPending(false);
     if (result.error || !result.slug) {
+      setPending(false);
       setError(result.error ?? "The card could not be saved.");
       return;
     }
@@ -90,7 +91,8 @@ export function CardComposer({
   }
 
   return (
-    <div className="space-y-4">
+    <div className="relative space-y-4">
+      <LoadingOverlay show={pending} label={cardId ? "Saving your card…" : "Creating your card…"} />
       {mode === "personal" ? (
         <>
           <div>
@@ -162,7 +164,7 @@ export function CardComposer({
         )}
       </div>
       {error && <p className="text-sm text-berry">{error}</p>}
-      <Button type="button" onClick={onCreate} disabled={pending}>
+      <Button type="button" onClick={onCreate} pending={pending}>
         {pending ? "Saving…" : cardId ? "Save changes" : "Create card"}
       </Button>
       <div ref={cardRef} className="pointer-events-none fixed top-0 left-[-2400px] w-[480px]" aria-hidden>
