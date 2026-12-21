@@ -1,9 +1,8 @@
 "use client";
 
-import { signOff } from "@/lib/sign-off";
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import { WishSteps } from "@/components/cards/wish-steps";
+import { CardInscription } from "@/components/cards/card-inscription";
 import type { CardDraft } from "@/lib/types";
 
 export function GiftTurn({ draft }: { draft: CardDraft }) {
@@ -29,11 +28,6 @@ export function GiftTurn({ draft }: { draft: CardDraft }) {
       window.clearTimeout(turn);
     };
   }, []);
-
-  const greeting = draft.recipientName.trim() ? `Dear ${draft.recipientName.trim()},` : "";
-  const wishes = (draft.wishes ?? []).filter((wish) => wish.message.trim());
-  const message = draft.message.trim() || "A Christmas wish, written just for you.";
-  const sender = signOff(draft.senderName);
 
   return (
     <div className="mx-auto w-full max-w-sm">
@@ -64,20 +58,12 @@ export function GiftTurn({ draft }: { draft: CardDraft }) {
                 // eslint-disable-next-line @next/next/no-img-element
                 <img src={draft.photoUrl} alt="" className="mx-auto mb-2 h-auto max-h-40 w-48 max-w-full rounded-md object-contain" />
               ) : null}
-              {greeting ? <p className="font-serif text-xl">{greeting}</p> : null}
-              {wishes.length > 0 ? (
-                <WishSteps
-                  wishes={wishes}
-                  playing={showBack}
-                  messageClassName="font-serif text-sm leading-snug"
-                  senderClassName="mt-1 text-[10px] uppercase tracking-[0.16em]"
-                />
-              ) : (
-                <>
-                  <p className="font-serif text-base leading-snug">{message}</p>
-                  <p className="mt-3 text-[10px] uppercase tracking-[0.18em]">{sender}</p>
-                </>
-              )}
+              <CardInscription
+                draft={draft}
+                playing={showBack}
+                greetingClassName="text-xl"
+                messageClassName="text-base leading-snug"
+              />
             </div>
           </div>
         </motion.button>

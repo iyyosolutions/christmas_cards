@@ -33,6 +33,7 @@ export default async function EditCardPage({ params }: { params: Promise<{ id: s
         initialSender={card.sender_name}
         initialWishes={Array.isArray(options.wishes) ? options.wishes : undefined}
         initialPhoto={typeof options.attachment === "string" ? options.attachment : ""}
+        initialFont={typeof options.fontStyle === "string" ? options.fontStyle : "serif"}
       />
     </div>
   );

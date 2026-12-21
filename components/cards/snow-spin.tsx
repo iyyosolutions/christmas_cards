@@ -1,9 +1,8 @@
 "use client";
 
-import { signOff } from "@/lib/sign-off";
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import { WishSteps } from "@/components/cards/wish-steps";
+import { CardInscription } from "@/components/cards/card-inscription";
 import type { CardDraft } from "@/lib/types";
 
 export function SnowSpin({ draft }: { draft: CardDraft }) {
@@ -18,11 +17,6 @@ export function SnowSpin({ draft }: { draft: CardDraft }) {
     }, reduced ? 0 : 600);
     return () => window.clearTimeout(timer);
   }, []);
-
-  const greeting = draft.recipientName.trim() ? `Dear ${draft.recipientName.trim()},` : "";
-  const wishes = (draft.wishes ?? []).filter((wish) => wish.message.trim());
-  const message = draft.message.trim() || "A Christmas wish, written just for you.";
-  const sender = signOff(draft.senderName);
 
   return (
     <div className="mx-auto w-full max-w-sm">
@@ -39,20 +33,13 @@ export function SnowSpin({ draft }: { draft: CardDraft }) {
             // eslint-disable-next-line @next/next/no-img-element
             <img src={draft.photoUrl} alt="" className="mx-auto mb-2 h-auto max-h-40 w-48 max-w-full rounded-md object-contain" />
           ) : null}
-          {greeting ? <p className="font-serif text-xl">{greeting}</p> : null}
-          {wishes.length > 0 ? (
-            <WishSteps
-              wishes={wishes}
-              playing={open}
-              messageClassName="font-serif text-sm leading-snug"
-              senderClassName="mt-1 text-[10px] uppercase tracking-[0.16em] text-[#f4e7c3]/80"
-            />
-          ) : (
-            <>
-              <p className="font-serif text-base leading-snug">{message}</p>
-              <p className="mt-3 text-[10px] uppercase tracking-[0.18em] text-[#f4e7c3]/80">{sender}</p>
-            </>
-          )}
+          <CardInscription
+            draft={draft}
+            playing={open}
+            greetingClassName="text-xl"
+            messageClassName="text-base leading-snug"
+            senderClassName="text-[#f4e7c3]/80"
+          />
         </div>
         <motion.div
           className="absolute inset-0 overflow-hidden"

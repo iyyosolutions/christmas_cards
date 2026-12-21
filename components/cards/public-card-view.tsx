@@ -31,6 +31,11 @@ export function PublicCardView({
   senderName: string;
   recipientName: string | null;
 }) {
+  const from = signOff(senderName);
+  const named = from !== "Made with love";
+  const replyTo = named ? from : "";
+  const replyHref = `/templates?replyTo=${encodeURIComponent(replyTo)}&reply=1`;
+
   return (
     <div className="mx-auto max-w-lg py-4 sm:py-10">
       <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
@@ -63,14 +68,19 @@ export function PublicCardView({
         )}
       </motion.div>
       <motion.div className="mt-8 text-center" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.2 }}>
-        <p className="text-xs uppercase tracking-[0.22em] text-berry">
-          {signOff(senderName) === "Made with love" ? "Made with love" : `From ${signOff(senderName)}`}
+        <p className="text-berry [font-family:var(--font-dancing),cursive] text-2xl leading-none">
+          {named ? `From ${from}` : "Made with love"}
         </p>
         <h1 className="mt-2 font-serif text-4xl text-pine-deep sm:text-5xl">
           {recipientName ? `For ${recipientName}` : "A Christmas wish"}
         </h1>
-        <Link href="/signup" className={cn(buttonVariants({ size: "lg" }), "mt-8 w-full sm:w-auto")}>
-          Create Your Own Christmas Card
+        <p className="mx-auto mt-4 max-w-sm text-sm text-ink/70">
+          {named
+            ? `Send a Christmas card back to ${from} on Send a Wish. They will get a link, just like this one.`
+            : "Send a Christmas card back on Send a Wish. They will get a link, just like this one."}
+        </p>
+        <Link href={replyHref} className={cn(buttonVariants({ size: "lg" }), "mt-6 w-full sm:w-auto")}>
+          {named ? `Send one back to ${from}` : "Send one back"}
         </Link>
       </motion.div>
     </div>

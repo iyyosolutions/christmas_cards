@@ -52,7 +52,7 @@ export function WishSteps({
         </motion.div>
       </AnimatePresence>
       {wishes.length > 1 ? (
-        <p className={`${senderClassName} mt-2`}>
+        <p className="mt-2 font-sans text-[10px] uppercase tracking-[0.16em] opacity-70">
           {index + 1} of {wishes.length}
         </p>
       ) : null}

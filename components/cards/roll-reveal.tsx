@@ -1,10 +1,9 @@
 "use client";
 
-import { signOff } from "@/lib/sign-off";
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
+import { CardInscription } from "@/components/cards/card-inscription";
 import { GreetingCard } from "@/components/cards/greeting-card";
-import { WishSteps } from "@/components/cards/wish-steps";
 import type { CardDraft } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
@@ -33,10 +32,6 @@ export function RollReveal({ draft }: { draft: CardDraft }) {
     };
   }, []);
 
-  const greeting = draft.recipientName.trim() ? `Dear ${draft.recipientName.trim()},` : "";
-  const wishes = (draft.wishes ?? []).filter((wish) => wish.message.trim());
-  const message = draft.message.trim() || "A Christmas wish, written just for you.";
-  const sender = signOff(draft.senderName);
   const rolled = phase === "rolled";
 
   return (
@@ -59,27 +54,18 @@ export function RollReveal({ draft }: { draft: CardDraft }) {
         <div className="absolute inset-0 overflow-hidden rounded-[18px] shadow-[0_16px_30px_rgba(40,30,20,0.16)] [backface-visibility:hidden]">
           <GreetingCard draft={draft} className="rounded-[18px] shadow-none" />
         </div>
-        <div className={cn("absolute inset-0 flex flex-col justify-between overflow-hidden rounded-[18px] bg-[#fffaf2] px-5 py-6 [transform:rotateY(180deg)] [backface-visibility:hidden]")}>
+        <div className={cn("absolute inset-0 flex flex-col justify-start gap-4 overflow-hidden rounded-[18px] bg-[#fffaf2] px-5 py-6 [transform:rotateY(180deg)] [backface-visibility:hidden]")}>
           {draft.photoUrl ? (
             // eslint-disable-next-line @next/next/no-img-element
-            <img src={draft.photoUrl} alt="" className="mb-3 h-auto max-h-44 w-52 max-w-full rounded-md object-contain" />
+            <img src={draft.photoUrl} alt="" className="h-auto max-h-36 w-44 max-w-full shrink-0 rounded-md object-contain" />
           ) : null}
-          {greeting ? <p className="font-serif text-2xl text-[#7a2430]">{greeting}</p> : <span />}
-          {wishes.length > 0 ? (
-            <div className="flex min-h-0 flex-1 flex-col gap-3 overflow-hidden">
-              <WishSteps
-                wishes={wishes}
-                playing={showBack}
-                messageClassName="font-serif text-base leading-snug text-[#2c2824]"
-                senderClassName="mt-1 text-[10px] uppercase tracking-[0.18em] text-[#7a2430]"
-              />
-            </div>
-          ) : (
-            <>
-              <p className="font-serif text-lg leading-snug text-[#2c2824]">{message}</p>
-              <p className="text-[11px] uppercase tracking-[0.22em] text-[#7a2430]">{sender}</p>
-            </>
-          )}
+          <CardInscription
+            draft={draft}
+            playing={showBack}
+            greetingClassName="text-2xl text-[#7a2430]"
+            messageClassName="text-lg leading-snug text-[#2c2824]"
+            senderClassName="text-[#7a2430]"
+          />
         </div>
       </motion.button>
     </div>

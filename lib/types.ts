@@ -6,14 +6,21 @@ export type CardRecord = {
   message: string;
   sender_name: string;
   share_token: string;
-  design_options?: { design?: string; attachment?: string | null; wishes?: { message: string; senderName: string }[] } | null;
+  design_options?: {
+    design?: string;
+    attachment?: string | null;
+    wishes?: { message: string; senderName: string }[];
+    fontStyle?: string;
+    textColor?: string;
+    textAlign?: string;
+  } | null;
   card_image_url: string | null;
   created_at: string;
 };
 
 export type CardStyle = {
   textColor?: string;
-  fontStyle?: "serif" | "sans" | "script";
+  fontStyle?: "serif" | "sans" | "script" | "caveat" | "great-vibes" | "allura" | "patrick-hand";
   textAlign?: "left" | "center";
 };
 

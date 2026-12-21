@@ -1,6 +1,11 @@
 import { AuthForm } from "@/components/auth-form";
 
-export default function SignupPage() {
+export default async function SignupPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ next?: string }>;
+}) {
+  const params = await searchParams;
   return (
     <div className="mx-auto grid max-w-5xl gap-6 py-4 md:grid-cols-2 md:gap-10 md:py-16">
       <div>
@@ -10,7 +15,7 @@ export default function SignupPage() {
           Enter your email and continue. We store it, and every card you make stays on that address.
         </p>
       </div>
-      <AuthForm mode="signup" />
+      <AuthForm mode="signup" nextPath={params.next || "/templates"} />
     </div>
   );
 }

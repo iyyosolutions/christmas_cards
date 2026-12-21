@@ -1,9 +1,8 @@
 "use client";
 
-import { signOff } from "@/lib/sign-off";
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import { WishSteps } from "@/components/cards/wish-steps";
+import { CardInscription } from "@/components/cards/card-inscription";
 import type { CardDraft } from "@/lib/types";
 
 const tiles = Array.from({ length: 12 }, (_, index) => ({
@@ -24,11 +23,6 @@ export function FlakeTiles({ draft }: { draft: CardDraft }) {
     return () => window.clearTimeout(timer);
   }, []);
 
-  const greeting = draft.recipientName.trim() ? `Dear ${draft.recipientName.trim()},` : "";
-  const wishes = (draft.wishes ?? []).filter((wish) => wish.message.trim());
-  const message = draft.message.trim() || "A Christmas wish, written just for you.";
-  const sender = signOff(draft.senderName);
-
   return (
     <div className="mx-auto w-full max-w-sm">
       <button
@@ -44,20 +38,12 @@ export function FlakeTiles({ draft }: { draft: CardDraft }) {
             // eslint-disable-next-line @next/next/no-img-element
             <img src={draft.photoUrl} alt="" className="mx-auto mb-1 h-auto max-h-20 w-24 max-w-full rounded-md object-contain" />
           ) : null}
-          {greeting ? <p className="font-serif text-lg leading-none">{greeting}</p> : null}
-          {wishes.length > 0 ? (
-            <WishSteps
-              wishes={wishes}
-              playing={open}
-              messageClassName="font-serif text-xs leading-snug"
-              senderClassName="text-[9px] uppercase tracking-[0.16em]"
-            />
-          ) : (
-            <>
-              <p className="font-serif text-sm leading-snug">{message}</p>
-              <p className="mt-1 text-[9px] uppercase tracking-[0.18em]">{sender}</p>
-            </>
-          )}
+          <CardInscription
+            draft={draft}
+            playing={open}
+            greetingClassName="text-lg leading-none"
+            messageClassName="text-sm leading-snug"
+          />
         </div>
         <div className="pointer-events-none absolute inset-0" style={{ perspective: 900 }}>
           {tiles.map((tile, index) => (

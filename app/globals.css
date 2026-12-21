@@ -28,6 +28,7 @@
   --font-sans: var(--font-outfit);
   --font-serif: var(--font-cormorant);
   --font-display: var(--font-oswald);
+  --font-hand: var(--font-caveat);
 }
 
 * {

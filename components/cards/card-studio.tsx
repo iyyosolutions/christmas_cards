@@ -10,6 +10,7 @@ import { Input, Label, Textarea } from "@/components/ui/field";
 import { LoadingOverlay } from "@/components/ui/loading-state";
 import type { CardStyle } from "@/lib/types";
 import type { Template } from "@/lib/templates";
+import { FontPicker } from "@/components/cards/font-picker";
 import { coloursFor, MESSAGE_LIMIT, wishes as wishList, wishCategories, type WishCategory } from "@/lib/wishes";
 import { cn } from "@/lib/utils";
 
@@ -209,12 +210,8 @@ export function CardStudio({
               <button key={colour.value} type="button" aria-label={colour.label} onClick={() => updateStyle({ textColor: colour.value })} className={cn("size-8 rounded-full border-2", style.textColor === colour.value ? "border-pine" : "border-transparent")} style={{ background: colour.value }} />
             ))}
           </div>
+          <FontPicker value={style.fontStyle} onChange={(font) => updateStyle({ fontStyle: font })} />
           <div className="flex flex-wrap gap-2">
-            {(["serif", "sans", "script"] as const).map((font) => (
-              <button key={font} type="button" onClick={() => updateStyle({ fontStyle: font })} className={cn("rounded-full border px-3 py-1 text-xs capitalize", style.fontStyle === font ? "border-pine bg-pine text-cream" : "border-ink/10 bg-cream")}>
-                {font}
-              </button>
-            ))}
             {(["left", "center"] as const).map((align) => (
               <button key={align} type="button" onClick={() => updateStyle({ textAlign: align })} className={cn("rounded-full border px-3 py-1 text-xs capitalize", style.textAlign === align ? "border-pine bg-pine text-cream" : "border-ink/10 bg-cream")}>
                 {align}

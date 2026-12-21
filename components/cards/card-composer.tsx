@@ -6,7 +6,9 @@ import { saveCard, updateCard } from "@/app/actions/cards";
 import { GreetingCard } from "@/components/cards/greeting-card";
 import { Button } from "@/components/ui/button";
 import { Input, Label, Textarea } from "@/components/ui/field";
+import { FontPicker } from "@/components/cards/font-picker";
 import { LoadingOverlay } from "@/components/ui/loading-state";
+import { parseWishFont, type WishFont } from "@/lib/card-fonts";
 import { MESSAGE_LIMIT } from "@/lib/wishes";
 
 type Wish = { message: string; senderName: string };
@@ -21,6 +23,7 @@ export function CardComposer({
   initialSender = "",
   initialWishes,
   initialPhoto = "",
+  initialFont = "serif",
 }: {
   templateId: string;
   designId: string;
@@ -31,6 +34,7 @@ export function CardComposer({
   initialSender?: string;
   initialWishes?: Wish[];
   initialPhoto?: string;
+  initialFont?: WishFont | string;
 }) {
   const router = useRouter();
   const cardRef = useRef<HTMLDivElement>(null);
@@ -38,6 +42,8 @@ export function CardComposer({
   const [message, setMessage] = useState(initialMessage);
   const [wishes, setWishes] = useState<Wish[]>(initialWishes?.length ? initialWishes : [{ message: "", senderName: initialSender }]);
   const [photo, setPhoto] = useState(initialPhoto);
+  const [sender, setSender] = useState(initialSender);
+  const [fontStyle, setFontStyle] = useState<WishFont>(parseWishFont(initialFont));
   const [error, setError] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
 
@@ -92,10 +98,11 @@ export function CardComposer({
       wishMode: mode,
       recipientName: mode === "personal" ? recipientName : "",
       message: mode === "personal" ? personalWishes.map((wish) => wish.message).join("\n\n") : message,
-      senderName: mode === "personal" ? personalWishes[0]?.senderName || "" : "",
+      senderName: mode === "personal" ? personalWishes[0]?.senderName || sender : sender,
       wishes: mode === "personal" ? personalWishes : undefined,
       photoDataUrl: attachedPhoto || undefined,
       imageDataUrl,
+      style: { fontStyle, textAlign: "left" },
     };
     const result = cardId ? await updateCard(cardId, payload) : await saveCard(payload);
     if (result.error || !result.slug) {
@@ -148,10 +155,16 @@ export function CardComposer({
           )}
         </>
       ) : (
-        <div>
-          <Label htmlFor="message">The wish</Label>
-          <Textarea id="message" value={message} maxLength={MESSAGE_LIMIT} placeholder="Write anything you like." onChange={(event) => setMessage(event.target.value)} />
-        </div>
+        <>
+          <div>
+            <Label htmlFor="message">The wish</Label>
+            <Textarea id="message" value={message} maxLength={MESSAGE_LIMIT} placeholder="Write anything you like." onChange={(event) => setMessage(event.target.value)} />
+          </div>
+          <div>
+            <Label htmlFor="from">Your name</Label>
+            <Input id="from" value={sender} maxLength={40} placeholder="From" onChange={(event) => setSender(event.target.value)} />
+          </div>
+        </>
       )}
       <div>
         <Label htmlFor="photo">Attach an image</Label>
@@ -189,6 +202,7 @@ export function CardComposer({
           </div>
         )}
       </div>
+      <FontPicker value={fontStyle} onChange={setFontStyle} />
       {error && <p className="text-sm text-berry">{error}</p>}
       <Button type="button" onClick={onCreate} pending={pending}>
         {pending ? "Saving…" : cardId ? "Save changes" : "Create card"}

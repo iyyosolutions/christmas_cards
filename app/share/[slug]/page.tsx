@@ -14,6 +14,7 @@ import { CozyDrop } from "@/components/cards/cozy-drop";
 import { WreathFlip } from "@/components/cards/wreath-flip";
 import { ShareDesk } from "@/components/cards/share-desk";
 import { classicOpenIds } from "@/lib/templates";
+import { parseWishFont } from "@/lib/card-fonts";
 import { isSupabaseConfigured } from "@/lib/env";
 import { createClient } from "@/lib/supabase/server";
 
@@ -54,6 +55,7 @@ export default async function SharePage({ params }: { params: Promise<{ slug: st
             senderName: card.sender_name,
             wishes: Array.isArray(card.design_options?.wishes) ? card.design_options.wishes : undefined,
             photoUrl: typeof card.design_options?.attachment === "string" ? card.design_options.attachment : undefined,
+            style: { fontStyle: parseWishFont(card.design_options?.fontStyle) },
           }}
         />
       ) : design === "flake-grid" ? (
@@ -65,6 +67,7 @@ export default async function SharePage({ params }: { params: Promise<{ slug: st
             senderName: card.sender_name,
             wishes: Array.isArray(card.design_options?.wishes) ? card.design_options.wishes : undefined,
             photoUrl: typeof card.design_options?.attachment === "string" ? card.design_options.attachment : undefined,
+            style: { fontStyle: parseWishFont(card.design_options?.fontStyle) },
           }}
         />
       ) : design === "nutcracker" ? (
@@ -76,6 +79,7 @@ export default async function SharePage({ params }: { params: Promise<{ slug: st
             senderName: card.sender_name,
             wishes: Array.isArray(card.design_options?.wishes) ? card.design_options.wishes : undefined,
             photoUrl: typeof card.design_options?.attachment === "string" ? card.design_options.attachment : undefined,
+            style: { fontStyle: parseWishFont(card.design_options?.fontStyle) },
           }}
         />
       ) : design === "reindeer-pair" ? (
@@ -87,6 +91,7 @@ export default async function SharePage({ params }: { params: Promise<{ slug: st
             senderName: card.sender_name,
             wishes: Array.isArray(card.design_options?.wishes) ? card.design_options.wishes : undefined,
             photoUrl: typeof card.design_options?.attachment === "string" ? card.design_options.attachment : undefined,
+            style: { fontStyle: parseWishFont(card.design_options?.fontStyle) },
           }}
         />
       ) : design === "night-street" ? (
@@ -98,6 +103,7 @@ export default async function SharePage({ params }: { params: Promise<{ slug: st
             senderName: card.sender_name,
             wishes: Array.isArray(card.design_options?.wishes) ? card.design_options.wishes : undefined,
             photoUrl: typeof card.design_options?.attachment === "string" ? card.design_options.attachment : undefined,
+            style: { fontStyle: parseWishFont(card.design_options?.fontStyle) },
           }}
         />
       ) : design === "snow-village" ? (
@@ -109,6 +115,7 @@ export default async function SharePage({ params }: { params: Promise<{ slug: st
             senderName: card.sender_name,
             wishes: Array.isArray(card.design_options?.wishes) ? card.design_options.wishes : undefined,
             photoUrl: typeof card.design_options?.attachment === "string" ? card.design_options.attachment : undefined,
+            style: { fontStyle: parseWishFont(card.design_options?.fontStyle) },
           }}
         />
       ) : design === "gold-snow" ? (
@@ -120,6 +127,7 @@ export default async function SharePage({ params }: { params: Promise<{ slug: st
             senderName: card.sender_name,
             wishes: Array.isArray(card.design_options?.wishes) ? card.design_options.wishes : undefined,
             photoUrl: typeof card.design_options?.attachment === "string" ? card.design_options.attachment : undefined,
+            style: { fontStyle: parseWishFont(card.design_options?.fontStyle) },
           }}
         />
       ) : design === "watercolor-santa" ? (
@@ -131,6 +139,7 @@ export default async function SharePage({ params }: { params: Promise<{ slug: st
             senderName: card.sender_name,
             wishes: Array.isArray(card.design_options?.wishes) ? card.design_options.wishes : undefined,
             photoUrl: typeof card.design_options?.attachment === "string" ? card.design_options.attachment : undefined,
+            style: { fontStyle: parseWishFont(card.design_options?.fontStyle) },
           }}
         />
       ) : design === "pine-gnome" ? (
@@ -142,6 +151,7 @@ export default async function SharePage({ params }: { params: Promise<{ slug: st
             senderName: card.sender_name,
             wishes: Array.isArray(card.design_options?.wishes) ? card.design_options.wishes : undefined,
             photoUrl: typeof card.design_options?.attachment === "string" ? card.design_options.attachment : undefined,
+            style: { fontStyle: parseWishFont(card.design_options?.fontStyle) },
           }}
         />
       ) : design === "gift-box" ? (
@@ -153,6 +163,7 @@ export default async function SharePage({ params }: { params: Promise<{ slug: st
             senderName: card.sender_name,
             wishes: Array.isArray(card.design_options?.wishes) ? card.design_options.wishes : undefined,
             photoUrl: typeof card.design_options?.attachment === "string" ? card.design_options.attachment : undefined,
+            style: { fontStyle: parseWishFont(card.design_options?.fontStyle) },
           }}
         />
       ) : design === "ribbon-wreath" ? (
@@ -164,6 +175,7 @@ export default async function SharePage({ params }: { params: Promise<{ slug: st
             senderName: card.sender_name,
             wishes: Array.isArray(card.design_options?.wishes) ? card.design_options.wishes : undefined,
             photoUrl: typeof card.design_options?.attachment === "string" ? card.design_options.attachment : undefined,
+            style: { fontStyle: parseWishFont(card.design_options?.fontStyle) },
           }}
         />
       ) : classicOpenIds.includes(design) ? (
@@ -176,6 +188,7 @@ export default async function SharePage({ params }: { params: Promise<{ slug: st
             senderName: card.sender_name,
             wishes: Array.isArray(card.design_options?.wishes) ? card.design_options.wishes : undefined,
             photoUrl: typeof card.design_options?.attachment === "string" ? card.design_options.attachment : undefined,
+            style: { fontStyle: parseWishFont(card.design_options?.fontStyle) },
           }}
         />
       ) : (
@@ -187,6 +200,7 @@ export default async function SharePage({ params }: { params: Promise<{ slug: st
             senderName: card.sender_name,
             wishes: Array.isArray(card.design_options?.wishes) ? card.design_options.wishes : undefined,
             photoUrl: typeof card.design_options?.attachment === "string" ? card.design_options.attachment : undefined,
+            style: { fontStyle: parseWishFont(card.design_options?.fontStyle) },
           }}
         />
       )}

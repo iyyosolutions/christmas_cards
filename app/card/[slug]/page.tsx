@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { PublicCardView } from "@/components/cards/public-card-view";
 import { isSupabaseConfigured } from "@/lib/env";
 import { createClient } from "@/lib/supabase/server";
+import { parseWishFont } from "@/lib/card-fonts";
 import { cardUrl } from "@/lib/utils";
 
 type CardRow = {
@@ -65,7 +66,7 @@ export default async function CardPage({ params }: { params: Promise<{ slug: str
         photoUrl: typeof options.attachment === "string" ? options.attachment : undefined,
         style: {
           textColor: options.textColor,
-          fontStyle: options.fontStyle === "sans" || options.fontStyle === "script" ? options.fontStyle : "serif",
+          fontStyle: parseWishFont(options.fontStyle),
           textAlign: options.textAlign === "center" ? "center" : "left",
         },
       }}

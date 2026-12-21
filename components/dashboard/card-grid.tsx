@@ -7,6 +7,7 @@ import { deleteCard } from "@/app/actions/cards";
 import { OpeningCard } from "@/components/cards/opening-card";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { LoadingOverlay } from "@/components/ui/loading-state";
+import { parseWishFont } from "@/lib/card-fonts";
 import type { CardDraft, CardRecord } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
@@ -86,5 +87,10 @@ function draftFor(card: DashboardCard): CardDraft {
     senderName: card.sender_name,
     wishes: Array.isArray(card.design_options?.wishes) ? card.design_options.wishes : undefined,
     photoUrl: typeof card.design_options?.attachment === "string" ? card.design_options.attachment : undefined,
+    style: {
+      fontStyle: parseWishFont(card.design_options?.fontStyle),
+      textColor: typeof card.design_options?.textColor === "string" ? card.design_options.textColor : undefined,
+      textAlign: card.design_options?.textAlign === "center" ? "center" : "left",
+    },
   };
 }

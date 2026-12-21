@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Suspense, type ReactNode } from "react";
 import { RouteProgress } from "@/components/route-progress";
 import { SiteHeader } from "@/components/site-header";
-import { cormorantFont, displayFont, outfitFont, scriptFont } from "@/lib/fonts";
+import { alluraFont, cormorantFont, dancingFont, displayFont, handFont, outfitFont, patrickFont, scriptFont } from "@/lib/fonts";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className={`${outfitFont.variable} ${cormorantFont.variable} ${scriptFont.variable} ${displayFont.variable} h-full antialiased`}>
+    <html lang="en" className={`${outfitFont.variable} ${cormorantFont.variable} ${scriptFont.variable} ${displayFont.variable} ${handFont.variable} ${dancingFont.variable} ${alluraFont.variable} ${patrickFont.variable} h-full antialiased`}>
       <body className="min-h-full pb-14">
         <div className="notebook relative mx-1.5 my-2 min-h-[calc(100dvh-4.75rem)] max-w-5xl overflow-hidden rounded-2xl border border-black/10 sm:mx-auto sm:my-6 sm:min-h-[calc(100vh-5.5rem)] sm:rounded-[28px]">
           <div className="pointer-events-none absolute inset-x-0 top-0 flex justify-center gap-2 overflow-hidden pt-1.5 sm:gap-6 sm:pt-2" aria-hidden>

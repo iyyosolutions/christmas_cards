@@ -21,7 +21,7 @@ const cardSchema = z
       senderName: z.string().trim().max(40),
     })).max(8).optional(),
     textColor: z.string().regex(/^#[0-9a-fA-F]{6}$/).optional(),
-    fontStyle: z.enum(["serif", "sans", "script"]),
+    fontStyle: z.enum(["serif", "sans", "script", "caveat", "great-vibes", "allura", "patrick-hand"]),
     textAlign: z.enum(["left", "center"]),
     imageDataUrl: z.string().startsWith("data:image/png;base64,"),
     photoDataUrl: z.string().optional(),
@@ -46,7 +46,7 @@ export async function saveCard(input: {
   senderName: string;
   wishes?: { message: string; senderName: string }[];
   photoDataUrl?: string;
-  style?: { textColor?: string; fontStyle?: "serif" | "sans" | "script"; textAlign?: "left" | "center" };
+  style?: { textColor?: string; fontStyle?: "serif" | "sans" | "script" | "caveat" | "great-vibes" | "allura" | "patrick-hand"; textAlign?: "left" | "center" };
   imageDataUrl?: string;
 }) {
   if (!isSupabaseConfigured()) {
@@ -139,7 +139,7 @@ export async function updateCard(id: string, input: {
   senderName: string;
   wishes?: { message: string; senderName: string }[];
   photoDataUrl?: string;
-  style?: { textColor?: string; fontStyle?: "serif" | "sans" | "script"; textAlign?: "left" | "center" };
+  style?: { textColor?: string; fontStyle?: "serif" | "sans" | "script" | "caveat" | "great-vibes" | "allura" | "patrick-hand"; textAlign?: "left" | "center" };
   imageDataUrl?: string;
 }) {
   if (!isSupabaseConfigured()) return { error: "Connect Supabase before saving cards." };

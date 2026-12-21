@@ -49,11 +49,11 @@ export function AuthForm({
       </Button>
       <p className="text-center text-sm text-ink/60">
         {mode === "signup" ? (
-          <Link href="/login" className="underline">
+          <Link href={`/login?next=${encodeURIComponent(nextPath)}`} className="underline">
             Already used this email
           </Link>
         ) : (
-          <Link href="/signup" className="underline">
+          <Link href={`/signup?next=${encodeURIComponent(nextPath)}`} className="underline">
             First time here
           </Link>
         )}

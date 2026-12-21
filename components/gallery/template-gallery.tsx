@@ -26,7 +26,17 @@ import type { CardDraft } from "@/lib/types";
 
 export type GalleryTemplate = Template & { design: string };
 
-export function TemplateGallery({ templates, signedIn }: { templates: GalleryTemplate[]; signedIn: boolean }) {
+export function TemplateGallery({
+  templates,
+  signedIn,
+  replyTo = "",
+  sendBack = false,
+}: {
+  templates: GalleryTemplate[];
+  signedIn: boolean;
+  replyTo?: string;
+  sendBack?: boolean;
+}) {
   const router = useRouter();
   const [chosen, setChosen] = useState<GalleryTemplate | null>(null);
   const [preview, setPreview] = useState<GalleryTemplate | null>(null);
@@ -39,16 +49,28 @@ export function TemplateGallery({ templates, signedIn }: { templates: GalleryTem
   function open(template: GalleryTemplate) {
     if (!signedIn) {
       setOpeningLogin(true);
-      router.push("/login?next=/templates");
+      const query = new URLSearchParams();
+      if (replyTo) query.set("replyTo", replyTo);
+      if (sendBack) query.set("reply", "1");
+      const qs = query.toString();
+      const next = qs ? `/templates?${qs}` : "/templates";
+      router.push(`/login?next=${encodeURIComponent(next)}`);
       return;
     }
     setChosen(template);
-    setMode(null);
+    setMode(replyTo || sendBack ? "personal" : null);
   }
 
   return (
     <div className="relative">
       <LoadingOverlay show={openingLogin} label="Taking you to sign in…" />
+      {sendBack && (
+        <p className="mb-6 max-w-lg text-sm text-ink/75">
+          {replyTo
+            ? `Pick a design and send a card back to ${replyTo} on this same site.`
+            : "Pick a design and send a Christmas card back on this same site."}
+        </p>
+      )}
       <p className="tape inline-block px-3 py-1 text-[11px] uppercase tracking-[0.2em] text-[#1f3d3a]">Designs</p>
       <div className="mt-8 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
         {templates.map((template) => (
@@ -111,7 +133,7 @@ export function TemplateGallery({ templates, signedIn }: { templates: GalleryTem
                 </div>
               </div>
             ) : (
-              <CardComposer templateId={chosen.id} designId={chosen.design} mode={mode} />
+              <CardComposer templateId={chosen.id} designId={chosen.design} mode={mode} initialRecipient={replyTo} />
             )}
           </div>
         </div>
