@@ -102,7 +102,7 @@ export function CardComposer({
       wishes: mode === "personal" ? personalWishes : undefined,
       photoDataUrl: attachedPhoto || undefined,
       imageDataUrl,
-      style: { fontStyle, textAlign: "left" },
+      style: { fontStyle, textAlign: "left" as const },
     };
     const result = cardId ? await updateCard(cardId, payload) : await saveCard(payload);
     if (result.error || !result.slug) {
