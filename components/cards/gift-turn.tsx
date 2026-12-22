@@ -5,6 +5,7 @@ import { motion } from "framer-motion";
 import { CardInscription } from "@/components/cards/card-inscription";
 import { CardPhoto } from "@/components/cards/card-photo";
 import type { CardDraft } from "@/lib/types";
+import { FRONT_HOLD_MS } from "@/lib/use-auto-open";
 
 export function GiftTurn({ draft }: { draft: CardDraft }) {
   const [landed, setLanded] = useState(false);
@@ -23,7 +24,7 @@ export function GiftTurn({ draft }: { draft: CardDraft }) {
     const turn = window.setTimeout(() => {
       setShowBack(true);
       setReady(true);
-    }, 1500);
+    }, FRONT_HOLD_MS);
     return () => {
       window.clearTimeout(land);
       window.clearTimeout(turn);

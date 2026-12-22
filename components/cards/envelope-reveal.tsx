@@ -6,6 +6,7 @@ import { CardInscription } from "@/components/cards/card-inscription";
 import { CardPhoto } from "@/components/cards/card-photo";
 import { GreetingCard } from "@/components/cards/greeting-card";
 import type { CardDraft } from "@/lib/types";
+import { FRONT_HOLD_MS } from "@/lib/use-auto-open";
 import { cn } from "@/lib/utils";
 
 export function EnvelopeReveal({ draft }: { draft: CardDraft }) {
@@ -22,10 +23,10 @@ export function EnvelopeReveal({ draft }: { draft: CardDraft }) {
       return;
     }
     const steps: Array<["open" | "rise" | "away" | "flip", number]> = [
-      ["open", 700],
-      ["rise", 1600],
-      ["away", 2600],
-      ["flip", 3900],
+      ["open", FRONT_HOLD_MS],
+      ["rise", FRONT_HOLD_MS + 900],
+      ["away", FRONT_HOLD_MS + 1900],
+      ["flip", FRONT_HOLD_MS + 3400],
     ];
     const timers = steps.map(([next, delay]) =>
       window.setTimeout(() => {

@@ -1,23 +1,13 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { CardInscription } from "@/components/cards/card-inscription";
 import { CardPhoto } from "@/components/cards/card-photo";
 import type { CardDraft } from "@/lib/types";
+import { useAutoOpen } from "@/lib/use-auto-open";
 
 export function NightLift({ draft }: { draft: CardDraft }) {
-  const [open, setOpen] = useState(false);
-  const [ready, setReady] = useState(false);
-
-  useEffect(() => {
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const timer = window.setTimeout(() => {
-      setOpen(true);
-      setReady(true);
-    }, reduced ? 0 : 500);
-    return () => window.clearTimeout(timer);
-  }, []);
+  const { open, setOpen, ready } = useAutoOpen();
 
   return (
     <div className="mx-auto w-full max-w-sm">

@@ -5,6 +5,7 @@ import { motion } from "framer-motion";
 import { CardInscription } from "@/components/cards/card-inscription";
 import { CardPhoto } from "@/components/cards/card-photo";
 import type { CardDraft } from "@/lib/types";
+import { FRONT_HOLD_MS } from "@/lib/use-auto-open";
 
 export function WreathFlip({ draft }: { draft: CardDraft }) {
   const [showBack, setShowBack] = useState(false);
@@ -15,7 +16,7 @@ export function WreathFlip({ draft }: { draft: CardDraft }) {
     const timer = window.setTimeout(() => {
       setShowBack(true);
       setReady(true);
-    }, reduced ? 0 : 900);
+    }, reduced ? 0 : FRONT_HOLD_MS);
     return () => window.clearTimeout(timer);
   }, []);
 

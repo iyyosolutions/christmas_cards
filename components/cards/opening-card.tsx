@@ -5,6 +5,7 @@ import { CardInscription } from "@/components/cards/card-inscription";
 import { CardPhoto } from "@/components/cards/card-photo";
 import { GreetingCard } from "@/components/cards/greeting-card";
 import type { CardDraft } from "@/lib/types";
+import { FRONT_HOLD_MS } from "@/lib/use-auto-open";
 import { cn } from "@/lib/utils";
 
 export function OpeningCard({
@@ -19,7 +20,7 @@ export function OpeningCard({
   useEffect(() => {
     if (!auto) return;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const timer = window.setTimeout(() => setOpen(true), reduced ? 0 : 500);
+    const timer = window.setTimeout(() => setOpen(true), reduced ? 0 : FRONT_HOLD_MS);
     return () => window.clearTimeout(timer);
   }, [auto]);
 

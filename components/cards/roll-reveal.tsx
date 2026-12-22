@@ -6,6 +6,7 @@ import { CardInscription } from "@/components/cards/card-inscription";
 import { CardPhoto } from "@/components/cards/card-photo";
 import { GreetingCard } from "@/components/cards/greeting-card";
 import type { CardDraft } from "@/lib/types";
+import { FRONT_HOLD_MS } from "@/lib/use-auto-open";
 import { cn } from "@/lib/utils";
 
 export function RollReveal({ draft }: { draft: CardDraft }) {
@@ -21,12 +22,12 @@ export function RollReveal({ draft }: { draft: CardDraft }) {
       setReady(true);
       return;
     }
-    const open = window.setTimeout(() => setPhase("front"), 250);
+    const open = window.setTimeout(() => setPhase("front"), 400);
     const flip = window.setTimeout(() => {
       setPhase("back");
       setShowBack(true);
       setReady(true);
-    }, 1900);
+    }, FRONT_HOLD_MS + 1400);
     return () => {
       window.clearTimeout(open);
       window.clearTimeout(flip);

@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import Link from "next/link";
 import { EnvelopeReveal } from "@/components/cards/envelope-reveal";
@@ -20,6 +21,8 @@ import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import type { CardDraft } from "@/lib/types";
 import { signOff } from "@/lib/sign-off";
+import { FRONT_HOLD_MS } from "@/lib/use-auto-open";
+import { ConfettiBurst } from "@/components/cards/confetti-burst";
 
 export function PublicCardView({
   draft,
@@ -35,9 +38,17 @@ export function PublicCardView({
   const named = from !== "Made with love";
   const replyTo = named ? from : "";
   const replyHref = `/templates?replyTo=${encodeURIComponent(replyTo)}&reply=1`;
+  const [showReply, setShowReply] = useState(false);
+
+  useEffect(() => {
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const timer = window.setTimeout(() => setShowReply(true), reduced ? 0 : FRONT_HOLD_MS + 900);
+    return () => window.clearTimeout(timer);
+  }, []);
 
   return (
     <div className="mx-auto max-w-lg py-4 sm:py-10">
+      <ConfettiBurst />
       <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
         {draft.templateId === "cozy-bear" ? (
           <CozyDrop draft={draft} />
@@ -67,7 +78,13 @@ export function PublicCardView({
           <EnvelopeReveal draft={draft} />
         )}
       </motion.div>
-      <motion.div className="mt-8 text-center" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.2 }}>
+      <motion.div
+        className="mt-8 text-center"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: showReply ? 1 : 0 }}
+        transition={{ duration: 0.5 }}
+        aria-hidden={!showReply}
+      >
         <p className="text-berry [font-family:var(--font-dancing),cursive] text-2xl leading-none">
           {named ? `From ${from}` : "Made with love"}
         </p>
