@@ -28,15 +28,34 @@ const PALETTE = [
   { color: "#7a3040", back: "#54202c" },
 ];
 
+const BURST_VIBRATION = [140, 40, 220, 50, 320];
+
+function buzz() {
+  try {
+    if (typeof navigator.vibrate !== "function") return false;
+    navigator.vibrate(0);
+    return navigator.vibrate(BURST_VIBRATION);
+  } catch {
+    return false;
+  }
+}
+
 export function ConfettiBurst() {
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    try {
-      navigator.vibrate?.(36);
-    } catch {
-      // Vibration is optional; desktop and iOS ignore it.
-    }
+    let buzzed = buzz();
+    const unlock = () => {
+      if (buzzed) return;
+      buzzed = buzz();
+      if (!buzzed) return;
+      window.removeEventListener("pointerup", unlock, true);
+      window.removeEventListener("touchend", unlock, true);
+      window.removeEventListener("click", unlock, true);
+    };
+    window.addEventListener("pointerup", unlock, { capture: true });
+    window.addEventListener("touchend", unlock, { capture: true });
+    window.addEventListener("click", unlock, { capture: true });
 
     const canvas = document.createElement("canvas");
     canvas.setAttribute("aria-hidden", "true");
@@ -45,7 +64,11 @@ export function ConfettiBurst() {
     const ctx = canvas.getContext("2d");
     if (!ctx) {
       canvas.remove();
-      return;
+      return () => {
+        window.removeEventListener("pointerup", unlock, true);
+        window.removeEventListener("touchend", unlock, true);
+        window.removeEventListener("click", unlock, true);
+      };
     }
 
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -146,6 +169,9 @@ export function ConfettiBurst() {
     return () => {
       cancelAnimationFrame(raf);
       window.removeEventListener("resize", applySize);
+      window.removeEventListener("pointerup", unlock, true);
+      window.removeEventListener("touchend", unlock, true);
+      window.removeEventListener("click", unlock, true);
       canvas.remove();
     };
   }, []);
